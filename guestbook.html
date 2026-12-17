@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="달팽이의 방명록 페이지입니다." />
+    <title>방명록 - 달팽이</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html" aria-label="홈으로 이동">
+          달팽이
+        </a>
+
+        <nav class="navbar" aria-label="주요 메뉴">
+          <button
+            class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-menu"
+            aria-label="메뉴 열기"
+          >
+            <span aria-hidden="true">☰</span>
+          </button>
+
+          <div class="nav-menu" id="nav-menu">
+            <ul class="nav-list">
+              <li>
+                <a class="nav-link" href="./index.html">홈</a>
+              </li>
+              <li>
+                <a
+                  class="nav-link active"
+                  href="./guestbook.html"
+                  aria-current="page"
+                >
+                  방명록
+                </a>
+              </li>
+              <li>
+                <a class="nav-link" href="./about.html">내 정보</a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="다크 모드로 전환"
+          aria-pressed="false"
+        >
+          <span aria-hidden="true">◐</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <h1 class="page-title">방명록</h1>
+        <p class="lead">이름과 메시지를 남겨 오늘의 기록을 만들어보세요.</p>
+
+        <div class="guestbook-layout">
+          <form class="guestbook-form" id="guestbook-form">
+            <h2>글 작성</h2>
+
+            <label for="guest-name">이름</label>
+            <input
+              class="form-control"
+              id="guest-name"
+              name="name"
+              type="text"
+              maxlength="30"
+              required
+            />
+
+            <label for="guest-message">내용</label>
+            <textarea
+              class="form-control"
+              id="guest-message"
+              name="message"
+              maxlength="500"
+              required
+            ></textarea>
+
+            <button class="button" id="submit-button" type="submit">
+              방명록 작성
+            </button>
+            <button
+              class="button button-secondary"
+              id="cancel-edit-button"
+              type="button"
+              hidden
+            >
+              수정 취소
+            </button>
+          </form>
+
+          <section aria-labelledby="guestbook-list-title">
+            <h2 id="guestbook-list-title">방명록 글 목록</h2>
+            <div class="guestbook-list" id="guestbook-list" aria-live="polite">
+              <p class="loading-state">방명록을 불러오는 중입니다.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; 2026 달팽이. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="./js/common.js"></script>
+    <script src="./js/guestbook.js"></script>
+  </body>
+</html>
