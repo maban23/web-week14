@@ -29,11 +29,11 @@ npx serve .
 
 ### 캡처
 
-![캡처1 - 다크모드와 클릭 횟수](screenshots/캡처1.png)
+![캡처1 - 다크모드와 클릭 횟수](screenshots/capture1.png)
 
-![캡처2 - 글 저장과 번호](screenshots/캡처2.png)
+![캡처2 - 글 저장과 번호](screenshots/capture2.png)
 
-![캡처3 - 수정 후 목록](screenshots/캡처3.png)
+![캡처3 - 수정 후 목록](screenshots/capture3.png)
 
 ## 4. 코드 설명
 
