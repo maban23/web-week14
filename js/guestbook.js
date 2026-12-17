@@ -50,10 +50,56 @@ function renderEntries(entries) {
     const content = document.createElement("p");
     content.textContent = entry.message;
 
+    const actions = document.createElement("div");
+    actions.className = "guestbook-actions";
+
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.className = "button button-secondary";
+    editButton.textContent = "수정";
+    editButton.addEventListener("click", () => startEditingEntry(entry));
+
+    actions.append(editButton);
+
     header.append(title, time);
-    article.append(header, content);
+    article.append(header, content, actions);
     list.append(article);
   });
+}
+
+function startEditingEntry(entry) {
+  const form = document.getElementById("guestbook-form");
+  const nameInput = document.getElementById("guest-name");
+  const messageInput = document.getElementById("guest-message");
+  const cancelButton = document.getElementById("cancel-edit-button");
+  const submitButton = document.getElementById("submit-button");
+
+  if (!form || !nameInput || !messageInput) {
+    return;
+  }
+
+  form.dataset.editingId = String(entry.id);
+  nameInput.value = entry.name;
+  messageInput.value = entry.message;
+  submitButton.textContent = "수정 저장";
+  cancelButton.hidden = false;
+  showStatus(`글 번호 ${entry.id} 수정 중`);
+  nameInput.focus();
+}
+
+function resetEditMode() {
+  const form = document.getElementById("guestbook-form");
+  const cancelButton = document.getElementById("cancel-edit-button");
+  const submitButton = document.getElementById("submit-button");
+
+  if (!form) {
+    return;
+  }
+
+  delete form.dataset.editingId;
+  form.reset();
+  cancelButton.hidden = true;
+  submitButton.textContent = "방명록 남기기";
 }
 
 function showStatus(message) {
@@ -91,6 +137,11 @@ function initGuestbook() {
   const entries = getEntries();
   renderEntries(entries);
 
+  cancelButton.addEventListener("click", () => {
+    resetEditMode();
+    showStatus("수정이 취소되었습니다.");
+  });
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -99,6 +150,27 @@ function initGuestbook() {
 
     if (!name || !message) {
       showStatus("이름과 내용을 모두 입력해 주세요.");
+      return;
+    }
+
+    const editingId = Number.parseInt(form.dataset.editingId || "", 10);
+
+    if (Number.isFinite(editingId)) {
+      const updatedEntries = getEntries().map((entry) =>
+        entry.id === editingId
+          ? {
+              ...entry,
+              name,
+              message,
+              createdAt: `수정됨 · ${new Date().toLocaleString("ko-KR")}`,
+            }
+          : entry
+      );
+
+      saveEntries(updatedEntries);
+      resetEditMode();
+      renderEntries(updatedEntries);
+      showStatus(`수정 확인 · 글 번호 ${editingId}`);
       return;
     }
 
