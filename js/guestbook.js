@@ -59,7 +59,13 @@ function renderEntries(entries) {
     editButton.textContent = "수정";
     editButton.addEventListener("click", () => startEditingEntry(entry));
 
-    actions.append(editButton);
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "button";
+    deleteButton.textContent = "삭제";
+    deleteButton.addEventListener("click", () => deleteEntry(entry.id));
+
+    actions.append(editButton, deleteButton);
 
     header.append(title, time);
     article.append(header, content, actions);
@@ -100,6 +106,23 @@ function resetEditMode() {
   form.reset();
   cancelButton.hidden = true;
   submitButton.textContent = "방명록 남기기";
+}
+
+function deleteEntry(entryId) {
+  if (!window.confirm(`글 번호 ${entryId}을(를) 삭제할까요?`)) {
+    return;
+  }
+
+  const updatedEntries = getEntries().filter((entry) => entry.id !== entryId);
+  saveEntries(updatedEntries);
+
+  const form = document.getElementById("guestbook-form");
+  if (form && form.dataset.editingId === String(entryId)) {
+    resetEditMode();
+  }
+
+  renderEntries(updatedEntries);
+  showStatus(`삭제 확인 · 글 번호 ${entryId}`);
 }
 
 function showStatus(message) {
